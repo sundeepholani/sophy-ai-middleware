@@ -2,6 +2,8 @@ name: Regressions
 
 on:
   pull_request:
+    # A change of target branch can bring in a rollback without a new commit.
+    types: [opened, synchronize, reopened, edited]
   merge_group:
 
 permissions:
