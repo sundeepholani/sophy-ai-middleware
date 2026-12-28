@@ -1,0 +1,32 @@
+name: Regressions
+
+on:
+  pull_request:
+    # A change of target branch can bring in a rollback without a new commit.
+    types: [opened, synchronize, reopened, edited]
+  merge_group:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: regressions-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  regression:
+    name: Types, lint and offline tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - run: corepack pnpm@10.34.5 install --frozen-lockfile --ignore-scripts
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test

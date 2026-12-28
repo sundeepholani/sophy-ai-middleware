@@ -38,3 +38,9 @@ only for a page the recipient can open. Keep the plain-text copy in sync.
 Send to real recipients only from production. Route local and preview mail to
 the configured test inbox. Render changed mail at desktop and phone widths in
 headless Chromium and share the previews with the PR.
+
+## Pull request checks
+
+Use a full 40-character commit SHA and a trailing version comment for every external GitHub Action and reusable workflow. Pin the version's commit, including for annotated tags. Update both together. Local references beginning with `./` are exempt. The pinned actions check compares the commit to its reported version.
+
+For migrations, schema changes in code, writing SQL, manual data fixes, permissions and promotions carrying these, begin the title with `[APPLY DB MIGRATION FIRST]`, `[APPLY DB MIGRATION AFTER MERGE]` or `[DB MIGRATION RUNS ON DEPLOY]`. Open the PR description with a `> [!WARNING]` card. List files in order, repeat safety, staging then production after checking the database identity, merge timing and what fails without the change. Explain a false alarm with `DB change: none — <why>`.
